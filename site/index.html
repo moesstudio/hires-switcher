@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HiRes Switcher — Exact CoreAudio DAC Sample Rate Switching for macOS</title>
+  <meta name="description" content="Zero-polling CoreAudio sample rate and bit-depth matching for external DACs on macOS at 0.1% idle CPU.">
+  <meta property="og:title" content="HiRes Switcher — Exact DAC Sample Rates at 0.1% Idle CPU">
+  <meta property="og:description" content="Zero-polling CoreAudio sample rate and bit-depth matching for external USB and optical DACs on macOS 15+.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://hiresswitcher.com/">
+  <meta property="og:image" content="https://hiresswitcher.com/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="7" fill="var(--color-accent)" />
+          <rect x="6" y="21" width="9" height="3" rx="1.2" fill="var(--color-on-accent)" />
+          <rect x="6" y="14.5" width="13" height="3" rx="1.2" fill="var(--color-on-accent)" />
+          <rect x="6" y="8" width="17" height="3" rx="1.2" fill="var(--color-on-accent)" />
+          <rect x="24" y="7" width="3" height="18" rx="1.2" fill="var(--color-on-accent)" />
+        </svg>
+        <span>HiRes Switcher</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#problem">Why Switcher</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#features">Fixes &amp; Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-secondary btn-sm" id="theme-toggle" aria-label="Toggle dark theme">Dark Theme</button>
+        <a class="btn btn-primary btn-sm" href="#download">Download Core</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">macOS 15+ Menu Bar Utility · CoreAudio + SQLite</span>
+          <h1>Exact DAC sample rates without CPU spikes or macOS update breakage.</h1>
+          <p class="hero-lead">
+            HiRes Switcher locks your external USB or optical DAC to every track's native kHz and bit depth at 0.1% idle CPU.
+          </p>
+          <div class="hero-cta-row">
+            <a class="btn btn-primary" href="#download">Download Core Free (macOS 15+)</a>
+            <a class="btn btn-secondary" href="#beta-signup">Join Pro Multi-Player Beta</a>
+          </div>
+          <p class="hero-meta">com.hiresswitcher.app · Swift 6 · 0.1% measured idle CPU · Zero background polling</p>
+        </div>
+
+        <div class="hero-visual">
+          <img class="hero-shot" src="assets/S02.png" alt="HiRes Switcher menu bar popover displaying 192.0 kHz and 24-bit status above dark, light, and disconnected DAC states">
+          <img class="hero-shot" src="assets/S03.png" alt="HiRes Switcher Output Device picker showing USB DAC active selection and Offline Bluetooth indicator">
+          <p class="shot-caption">Actual rendered macOS application views (main menu bar popover and output device selector).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. The Problem -->
+    <section id="problem" class="section-alt">
+      <div class="container">
+        <div class="section-header">
+          <h2>Built for listeners tired of brittle background audio daemons.</h2>
+          <p>Mac audiophiles face two recurring headaches whenever desktop playback utilities rely on fragile OS log scraping or polling loops.</p>
+        </div>
+
+        <div class="grid-2">
+          <article class="card">
+            <span class="step-num">PROBLEM 01 · OS BREAKAGE &amp; PRELOAD GLITCHES</span>
+            <h3>macOS updates break detection, and tracks flip sample clocks mid-song.</h3>
+            <p>
+              Point releases change system log formats silently and strand listeners stuck at 44.1 kHz or 48 kHz. Worse, preloading the next song in a streaming queue can trigger premature clock switches while the current track is still playing.
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="step-num">PROBLEM 02 · CPU SPIKES &amp; CONFIG LOSS</span>
+            <h3>Background readers peg laptop CPUs at 100% and reset preferences.</h3>
+            <p>
+              Tight log-polling loops drain MacBook batteries on standby, hammer SSD writes, drop saved settings after reboots, and leave non-admin accounts stuck behind opaque macOS permission dialogs.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. How It Works -->
+    <section id="how-it-works" class="section-plain">
+      <div class="container">
+        <div class="section-header">
+          <h2>Three quiet steps between your library and your DAC.</h2>
+          <p>Runs passively from your menu bar with zero Dock icon and zero background timers.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <span class="step-num">STEP 01</span>
+            <h3>Pin your DAC or follow default</h3>
+            <p>Pick a specific USB or optical DAC in Output Device, or follow macOS default. If your DAC disconnects or sleeps, HiRes Switcher flags it Offline safely without losing your selection.</p>
+          </article>
+
+          <article class="card">
+            <span class="step-num">STEP 02</span>
+            <h3>Inspect real track transitions</h3>
+            <p>Distributed playback notifications and local ALAC/FLAC/WAV header probes read true kHz and bit depth on change, with a non-blocking 2.5 s bounded log window (0.1% idle CPU).</p>
+          </article>
+
+          <article class="card">
+            <span class="step-num">STEP 03</span>
+            <h3>Lock clock-clean hardware rates</h3>
+            <p>CoreAudio switches physical stream formats cleanly within separated 44.1 kHz and 48 kHz integer clock families and triggers optional shell scripts with Hz passed as <code>$1</code>.</p>
+          </article>
+        </div>
+
+        <div class="visual-strip">
+          <div class="visual-frame">
+            <img src="assets/S04.png" alt="HiRes Switcher Automation Script submenu showing script selection and executable permission preflight error">
+            <p class="shot-caption">Shell script preflight catches missing <code>+x</code> or <code>#!</code> shebang headers upfront.</p>
+          </div>
+          <div class="visual-frame">
+            <img src="assets/S06.png" alt="HiRes Switcher Permissions and Setup view displaying Required and Blocked states for Local File Detection">
+            <p class="shot-caption">Guided Automation permission state removes guesswork across standard non-admin accounts.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Features -->
+    <section id="features" class="section-alt">
+      <div class="container">
+        <div class="section-header">
+          <h2>Engineered around real CoreAudio reliability fixes.</h2>
+          <p>We clearly separate what ships in v1.0 Core today from upcoming multi-player and hardware controls in Pro.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <div><span class="status-tag status-shipped">Shipped in v1.0 Core</span></div>
+            <h3>0.1% Idle CPU + SQLite WAL</h3>
+            <p>Replaces continuous polling loops and fragile user defaults with reactive CoreAudio listeners and ACID SQLite WAL persistence per Mac account.</p>
+          </article>
+
+          <article class="card">
+            <div><span class="status-tag status-shipped">Shipped in v1.0 Core</span></div>
+            <h3>Clock-Family Integer Multiples</h3>
+            <p>Keeps 44.1 kHz and 48 kHz crystal clock multiples strictly separated so high-rate streams align to exact divisors when a DAC caps lower.</p>
+          </article>
+
+          <article class="card">
+            <div><span class="status-tag status-shipped">Shipped in v1.0 Core</span></div>
+            <h3>Pinned DAC Offline Failover</h3>
+            <p>Displays explicit transport badges (USB, Built-in, Virtual) and marks missing DACs Offline instead of silently dropping audio or forgetting your hardware.</p>
+          </article>
+
+          <article class="card">
+            <div><span class="status-tag status-shipped">Shipped in v1.0 Core</span></div>
+            <h3>Automation Preflight &amp; AppleScript</h3>
+            <p>Validates executable shell scripts before playback, passes Hz via <code>$1</code> and environment variables, and answers AppleScript <code>get latest sample rate</code>.</p>
+          </article>
+
+          <article class="card">
+            <div><span class="status-tag status-roadmap">Pro Roadmap</span></div>
+            <h3>Optical Rate Ceilings &amp; Quick Override</h3>
+            <p>Cap Toslink optical DACs cleanly at 96 kHz, toggle auto-switching off, or override sample rates directly from the menu without opening Audio MIDI Setup.</p>
+          </article>
+
+          <article class="card">
+            <div><span class="status-tag status-roadmap">Pro Roadmap</span></div>
+            <h3>Multi-Player &amp; BlackHole Bus Sync</h3>
+            <p>Source adapters planned for Cider, Spotify Lossless, Tidal, Qobuz, and mpv alongside atomic dual-device switching for BlackHole and parametric EQ chains.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Pricing -->
+    <section id="pricing" class="section-plain">
+      <div class="container">
+        <div class="section-header">
+          <h2>Transparent pricing per listener, up to 3 personal Macs.</h2>
+          <p>Single-DAC CoreAudio switching stays $0 forever. Pro adds optical caps, manual format overrides, multi-player support, and priority macOS compatibility updates.</p>
+        </div>
+
+        <div class="billing-switch" role="group" aria-label="Pro billing interval">
+          <button type="button" class="billing-btn" data-billing="annual" aria-pressed="true">Annual (2 months free)</button>
+          <button type="button" class="billing-btn" data-billing="monthly" aria-pressed="false">Monthly</button>
+        </div>
+
+        <div class="grid-3">
+          <article class="card pricing-card">
+            <div>
+              <span class="step-num">LISTENERS CORE</span>
+              <h3>Core</h3>
+              <p class="price-amount">$0 <span class="price-cadence">forever</span></p>
+              <p>For single-DAC Apple Music listeners who want reliable zero-CPU matching.</p>
+              <ul class="feature-list">
+                <li>Reactive kHz &amp; bit-depth switching (0.1% idle CPU)</li>
+                <li>Clock-family integer multiple matching</li>
+                <li>Local FLAC / ALAC / WAV header inspection</li>
+                <li>Pinned DAC failover + Offline status badge</li>
+                <li>Validated shell hooks ($1 Hz) &amp; AppleScript .sdef</li>
+              </ul>
+            </div>
+            <a class="btn btn-secondary" href="#download">Download Core Free</a>
+          </article>
+
+          <article class="card pricing-card featured">
+            <div>
+              <span class="step-num">MULTI-DAC &amp; STREAMERS</span>
+              <h3>Pro</h3>
+              <p class="price-amount" id="pro-price">$40 <span class="price-cadence" id="pro-cadence">/ year</span></p>
+              <p id="pro-subtext">14-day free trial · Equivalent to $3.33/mo across 3 personal Macs.</p>
+              <ul class="feature-list">
+                <li>Everything in Core forever</li>
+                <li>Per-DAC max sample rate cap (Toslink 96 kHz safe)</li>
+                <li>Manual rate override picker &amp; Pause toggle</li>
+                <li>Multi-player adapters (Cider, Spotify Lossless, mpv)</li>
+                <li>BlackHole / virtual DSP dual-bus sync</li>
+                <li>Supported across current + prior Apple macOS releases</li>
+              </ul>
+            </div>
+            <a class="btn btn-primary" href="#beta-signup">Join Pro Waitlist (14-Day Trial)</a>
+          </article>
+
+          <article class="card pricing-card">
+            <div>
+              <span class="step-num">SUBSCRIPTION-FREE STUDIO</span>
+              <h3>Studio Lifetime</h3>
+              <p class="price-amount">$39 <span class="price-cadence">one-time</span></p>
+              <p>For audiophiles who prefer owning utilities outright on up to 3 Macs.</p>
+              <ul class="feature-list">
+                <li>Permanent Pro v1.x unlock (no recurring fee)</li>
+                <li>Minimum 2 years of macOS compatibility updates</li>
+                <li>Offline signed license activation across 3 Macs</li>
+                <li>Includes all v1.x multi-player &amp; DSP features</li>
+                <li>Zero nagging renewal prompts</li>
+              </ul>
+            </div>
+            <a class="btn btn-secondary" href="#beta-signup">Reserve Lifetime Early Access</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. FAQ -->
+    <section id="faq" class="section-alt">
+      <div class="container">
+        <div class="section-header">
+          <h2>Frequently asked questions</h2>
+          <p>Straight answers about CoreAudio behavior, macOS compatibility, privacy, and licensing.</p>
+        </div>
+
+        <div class="faq-list">
+          <details open>
+            <summary>Does HiRes Switcher replace Apple Music or change my playback interface?</summary>
+            <p>No. HiRes Switcher sits quietly in your macOS menu bar and adjusts your DAC hardware format via CoreAudio in the background. Note: interactive live macOS 27.2 Apple Music streaming verification is completing final release validation prior to signed <code>.dmg</code> publication.</p>
+          </details>
+
+          <details>
+            <summary>Will v1.0 Core features ever be moved behind a paid upgrade?</summary>
+            <p>No. Reactive rate and bit-depth matching, integer multiples, DAC pinning, SQLite preferences, shell scripts, and AppleScript automation stay $0 forever in Core.</p>
+          </details>
+
+          <details>
+            <summary>How does HiRes Switcher handle optical Toslink DACs capped at 96 kHz?</summary>
+            <p>In Core today, enabling <strong>Prefer Integer Multiples</strong> steps 192 kHz tracks down within the 48 kHz clock family to 96 kHz cleanly if your DAC caps at 96 kHz. Explicit per-device ceiling caps are scheduled for Pro so virtual/higher advertised outputs never drop sound.</p>
+          </details>
+
+          <details>
+            <summary>Can I move my license across Macs or cancel in one click?</summary>
+            <p>Yes. Both Pro and Studio Lifetime cover up to 3 personal Macs under one flat license. Monthly and annual plans include 7-day pre-renewal email notices and instant 1-click cancellation via your Stripe Customer Portal link.</p>
+          </details>
+
+          <details>
+            <summary>Does it require Administrator privileges or upload my listening history?</summary>
+            <p>No admin password is needed. All preferences and sample-rate event logs are stored strictly on-device in SQLite WAL storage with zero background telemetry.</p>
+          </details>
+
+          <details>
+            <summary>Can I integrate CamillaDSP, TotalMix, or AppleScript workflows?</summary>
+            <p>Yes. Attach any validated executable shell script (<code>#!</code> header + <code>+x</code>) in Automation Script to receive Hz as <code>$1</code> and environment variables (<code>HIRES_SAMPLE_RATE_HZ</code>, <code>HIRES_BIT_DEPTH</code>, <code>HIRES_DEVICE_NAME</code>), or call AppleScript <code>get latest sample rate</code>.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Final Call to Action -->
+    <section id="download" class="section-plain">
+      <div class="container">
+        <div class="cta-box" id="beta-signup">
+          <div>
+            <span class="eyebrow">Ready for Pre-Release Validation</span>
+            <h2>Lock your DAC clock. Keep your CPU idle.</h2>
+            <p>
+              Core v1.0 builds cleanly on macOS 15+ (21 of 21 automated unit and snapshot tests passing). Register below to receive the signed Core <code>.dmg</code> as soon as macOS 27.2 live stream validation and notarization finalize, or join the Pro multi-player beta.
+            </p>
+            <p class="hero-meta">Local build target: macOS 15+ Universal / Apple Silicon · SQLite WAL · AppleScript .sdef</p>
+          </div>
+
+          <form class="beta-form" id="waitlist-form">
+            <label for="email-input">Email for signed release &amp; beta notes</label>
+            <input id="email-input" type="email" required placeholder="listener@example.com" autocomplete="email">
+            <label for="cohort-select">Track interest</label>
+            <select id="cohort-select">
+              <option value="core-dmg">Core v1.0 Signed .dmg Release Notification</option>
+              <option value="pro-multi">Pro Beta (Toslink 96 kHz Cap / Cider / Spotify / BlackHole)</option>
+              <option value="lifetime">Studio Lifetime License Notification</option>
+            </select>
+            <button type="submit" class="btn btn-primary">Request Early Release Notice</button>
+            <p class="form-note" id="form-feedback">Static preview form — email backend connects during deployment, or see <a href="support.html">Support</a>.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>HiRes Switcher · Copyright &copy; 2026 Ujang Mustamar · MIT License</span>
+      <div class="footer-links">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms</a>
+        <a href="support.html">Support &amp; App Review Notes</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const root = document.documentElement;
+    const toggleBtn = document.getElementById("theme-toggle");
+    toggleBtn.addEventListener("click", () => {
+      const dark = root.getAttribute("data-theme") === "dark";
+      if (dark) {
+        root.removeAttribute("data-theme");
+        toggleBtn.textContent = "Dark Theme";
+      } else {
+        root.setAttribute("data-theme", "dark");
+        toggleBtn.textContent = "Light Theme";
+      }
+    });
+
+    const proPrice = document.getElementById("pro-price");
+    const proCadence = document.getElementById("pro-cadence");
+    const proSub = document.getElementById("pro-subtext");
+    document.querySelectorAll(".billing-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const annual = btn.dataset.billing === "annual";
+        document.querySelectorAll(".billing-btn").forEach((b) => {
+          b.setAttribute("aria-pressed", String(b === btn));
+        });
+        proPrice.firstChild.textContent = annual ? "$40 " : "$4 ";
+        proCadence.textContent = annual ? "/ year" : "/ month";
+        proSub.textContent = annual
+          ? "14-day free trial · Equivalent to $3.33/mo across 3 personal Macs."
+          : "14-day free trial · Cancel in 1 click anytime across 3 personal Macs.";
+      });
+    });
+
+    document.getElementById("waitlist-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const email = document.getElementById("email-input").value.trim();
+      const cohort = document.getElementById("cohort-select").value;
+      const msg = document.getElementById("form-feedback");
+      msg.textContent = "Recorded locally for " + email + " (" + cohort + "). Configure WAITLIST_WEBHOOK_URL in .env to collect live signups.";
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy — HiRes Switcher</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">HiRes Switcher</a>
+      <a class="btn btn-secondary btn-sm" href="index.html">Back to Home</a>
+    </div>
+  </header>
+
+  <main class="container" style="padding: 48px 0; max-width: 760px;">
+    <h1>Privacy Policy</h1>
+    <p>Effective Date: 2026-11-15</p>
+
+    <h2>1. Desktop Application (Zero Collection)</h2>
+    <p>HiRes Switcher Core collects <strong>zero personal data, listening history, background telemetry, or advertising identifiers</strong>. Playback sample rates, DAC identifiers, and user preferences are stored exclusively on your Mac inside SQLite WAL files under your Application Support folder and never leave your device.</p>
+
+    <h2>2. macOS Automation Permission</h2>
+    <p>When you opt in under <strong>Permissions &amp; Setup</strong>, Apple Events Automation access is used strictly on-device to request the active local file path from Apple Music so CoreAudio / AudioToolbox can inspect the file's sample rate header.</p>
+
+    <h2>3. Cookies Policy</h2>
+    <p>This website sets <strong>no non-essential tracking, advertising, or analytics cookies</strong>. No cookie consent banner is triggered because strictly local browser DOM state is used for Light/Dark theme preview toggles.</p>
+
+    <h2>4. Service Processors (When Production Billing &amp; Hosting Go Live)</h2>
+    <ul>
+      <li><strong>Website Hosting / Edge Delivery:</strong> Cloudflare Pages or Vercel (processes standard transient HTTP request metadata / IP headers needed to serve static files and mitigate abuse).</li>
+      <li><strong>Payments &amp; Customer Billing Portal:</strong> Stripe, Inc. (processes payment cards, tax invoices, 7-day renewal notices, and 1-click self-serve cancellations for optional Pro &amp; Lifetime plans).</li>
+      <li><strong>Waitlist &amp; Support Email (Optional when enabled):</strong> Configured transactional mail / waitlist provider solely for release emails requested by you.</li>
+    </ul>
+
+    <h2>5. Account &amp; Data Deletion</h2>
+    <p><strong>On your Mac:</strong> Quit HiRes Switcher and remove the app plus your local Application Support database directory (<code>~/Library/Application Support/HiResSwitcher/</code>) to erase 100% of local device state. <strong>Billing &amp; Waitlist records:</strong> Cancel your subscription in one click via the Stripe Customer Portal or email <a href="mailto:privacy@hiresswitcher.com">privacy@hiresswitcher.com</a> to delete your waitlist/account email record.</p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>HiRes Switcher · Copyright &copy; 2026 Ujang Mustamar · MIT License</span>
+      <div class="footer-links">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms</a>
+        <a href="support.html">Support</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

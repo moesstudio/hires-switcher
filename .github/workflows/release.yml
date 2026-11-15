@@ -1,0 +1,143 @@
+name: Build and Release HiRes Switcher
+
+on:
+  push:
+    branches: [main]
+    tags:
+      - "v*"
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  macos:
+    name: macOS (Apple Silicon / Universal SwiftPM)
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install stable Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Run Swift test suite
+        run: swift test
+
+      - name: Run shared Rust core tests
+        working-directory: desktop
+        run: cargo test --workspace
+
+      - name: Package macOS .app, .zip, and .dmg
+        run: |
+          chmod +x scripts/package-app.sh
+          ./scripts/package-app.sh
+          ditto -c -k --sequesterRsrc --keepParent "dist/HiRes Switcher.app" "dist/HiResSwitcher-macOS.zip"
+          hdiutil create -volname "HiRes Switcher" -srcfolder "dist/HiRes Switcher.app" -ov -format UDZO "dist/HiResSwitcher-macOS.dmg"
+
+      - name: Upload macOS artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: artifacts-macos
+          path: |
+            dist/HiResSwitcher-macOS.zip
+            dist/HiResSwitcher-macOS.dmg
+
+  windows:
+    name: Windows x86_64 (WASAPI + SMTC + System Tray)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install stable Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Run Windows Rust tests
+        working-directory: desktop
+        run: cargo test --workspace
+
+      - name: Build Windows release binary
+        working-directory: desktop
+        run: cargo build --release -p hires-windows
+
+      - name: Package Windows release zip
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path dist/win-stage | Out-Null
+          Copy-Item desktop/target/release/hires-switcher-win.exe dist/win-stage/HiResSwitcher.exe
+          Copy-Item desktop/target/release/hires-switcher-win.exe dist/HiResSwitcher-Windows-x86_64.exe
+          Copy-Item README.md dist/win-stage/README.md
+          Copy-Item LICENSE dist/win-stage/LICENSE
+          Compress-Archive -Path dist/win-stage/* -DestinationPath dist/HiResSwitcher-Windows-x86_64.zip -Force
+
+      - name: Upload Windows artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: artifacts-windows
+          path: |
+            dist/HiResSwitcher-Windows-x86_64.zip
+            dist/HiResSwitcher-Windows-x86_64.exe
+
+  linux:
+    name: Linux x86_64 (PipeWire + ALSA + MPRIS)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install stable Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Run Linux Rust tests
+        working-directory: desktop
+        run: cargo test --workspace
+
+      - name: Build Linux release binary
+        working-directory: desktop
+        run: cargo build --release -p hires-linux
+
+      - name: Package Linux release tarball
+        run: |
+          mkdir -p dist/linux-stage
+          cp desktop/target/release/hires-switcher dist/linux-stage/hires-switcher
+          cp README.md dist/linux-stage/README.md
+          cp LICENSE dist/linux-stage/LICENSE
+          chmod +x dist/linux-stage/hires-switcher
+          tar -C dist/linux-stage -czf dist/HiResSwitcher-Linux-x86_64.tar.gz hires-switcher README.md LICENSE
+          cp dist/linux-stage/hires-switcher dist/hires-switcher-linux-x86_64
+
+      - name: Upload Linux artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: artifacts-linux
+          path: |
+            dist/HiResSwitcher-Linux-x86_64.tar.gz
+            dist/hires-switcher-linux-x86_64
+
+  release:
+    name: Publish Multi-Platform GitHub Release
+    needs: [macos, windows, linux]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download all platform artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: release-files
+          merge-multiple: true
+
+      - name: Generate SHA-256 checksums
+        working-directory: release-files
+        run: sha256sum * > SHA256SUMS.txt
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            release-files/HiResSwitcher-macOS.dmg
+            release-files/HiResSwitcher-macOS.zip
+            release-files/HiResSwitcher-Windows-x86_64.zip
+            release-files/HiResSwitcher-Windows-x86_64.exe
+            release-files/HiResSwitcher-Linux-x86_64.tar.gz
+            release-files/hires-switcher-linux-x86_64
+            release-files/SHA256SUMS.txt

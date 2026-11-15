@@ -1,0 +1,20 @@
+[workspace]
+resolver = "2"
+members = [
+    "hires-core-rs",
+    "hires-windows",
+    "hires-linux",
+]
+
+[workspace.package]
+version = "1.0.0"
+edition = "2021"
+license = "MIT"
+authors = ["Ujang Mustamar <moestamar.nawawie@gmail.com>"]
+repository = "https://github.com/moesstudio/hires-switcher"
+
+[workspace.dependencies]
+clap = { version = "4.5", features = ["derive"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+tempfile = "3.27"

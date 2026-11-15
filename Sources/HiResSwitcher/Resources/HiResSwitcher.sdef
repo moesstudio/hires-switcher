@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE dictionary SYSTEM "file://localhost/System/Library/DTDs/sdef.dtd">
+<dictionary title="HiRes Switcher Terminology">
+    <suite name="HiRes Switcher Suite" code="hrss" description="Automation commands for HiRes Switcher">
+        <command name="get latest sample rate" code="hrssrate" description="Returns the active detected sample rate in Hz, or -1 before detection.">
+            <cocoa class="GetLatestSampleRateCommand"/>
+            <result type="integer" description="Sample rate in Hz"/>
+        </command>
+    </suite>
+</dictionary>

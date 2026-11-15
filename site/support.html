@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Support — HiRes Switcher</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">HiRes Switcher</a>
+      <a class="btn btn-secondary btn-sm" href="index.html">Back to Home</a>
+    </div>
+  </header>
+
+  <main class="container" style="padding: 48px 0; max-width: 760px;">
+    <h1>Support &amp; Troubleshooting</h1>
+    <p>Everything in HiRes Switcher is built to run transparently without Administrator privileges.</p>
+    <h2>Common Setup Checks</h2>
+    <ul>
+      <li><strong>No Output Device:</strong> Confirm your USB DAC or headphones appear in macOS Sound settings; choose <strong>Follow System Default</strong> or select your DAC under <strong>Output Device</strong>.</li>
+      <li><strong>Permission denied (+x missing):</strong> Run <code>chmod +x /path/to/your-script.sh</code> and ensure line 1 starts with <code>#!/bin/zsh</code> or <code>#!/bin/bash</code>.</li>
+      <li><strong>Automation Denied / Blocked:</strong> Open <strong>Permissions &amp; Setup</strong> in the HiRes Switcher popover and choose <strong>Open System Settings</strong> to enable Automation for Music.app.</li>
+      <li><strong>AppleScript Query:</strong> Run <code>osascript -e 'tell application "HiRes Switcher" to get latest sample rate'</code> in Terminal (returns integer Hz or <code>-1</code> when idle).</li>
+    </ul>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>HiRes Switcher · Copyright &copy; 2026 Ujang Mustamar · MIT License</span>
+      <div class="footer-links">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms</a>
+        <a href="support.html">Support</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

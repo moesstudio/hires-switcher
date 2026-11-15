@@ -1,0 +1,11 @@
+.DS_Store
+.build/
+.swiftpm/
+dist/
+desktop/target/
+target/
+.env
+.env.*
+!.env.example
+*.xcuserdata
+*.xcworkspace
