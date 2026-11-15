@@ -58,6 +58,13 @@ pub fn file_url_to_path(uri: &str) -> Option<PathBuf> {
         return None;
     }
     let decoded = percent_decode(path_part);
+    #[cfg(windows)]
+    {
+        let trimmed = decoded.strip_prefix('/').unwrap_or(&decoded);
+        if trimmed.as_bytes().get(1) == Some(&b':') {
+            return Some(PathBuf::from(trimmed.replace('/', "\\")));
+        }
+    }
     Some(PathBuf::from(decoded))
 }
 
@@ -258,7 +265,12 @@ mod tests {
         flac.extend_from_slice(&[0u8; 20]);
         fs::write(&track_path, &flac).unwrap();
 
-        let encoded_path = track_path.to_string_lossy().replace(' ', "%20");
+        let normalized_path = track_path.to_string_lossy().replace('\\', "/").replace(' ', "%20");
+        let file_url = if normalized_path.starts_with('/') {
+            format!("file://{normalized_path}")
+        } else {
+            format!("file:///{normalized_path}")
+        };
         let block = format!(
             r#"signal time=1731670000.123 sender=org.mpris.MediaPlayer2.strawberry -> destination=(null destination) serial=42 path=/org/mpris/MediaPlayer2; interface=org.freedesktop.DBus.Properties; member=PropertiesChanged
    string "org.mpris.MediaPlayer2.Player"
@@ -282,7 +294,7 @@ mod tests {
                )
                dict entry(
                   string "xesam:url"
-                  variant                      string "file://{encoded_path}"
+                  variant                      string "{file_url}"
                )
             ]
       )
