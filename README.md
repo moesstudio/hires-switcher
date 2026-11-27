@@ -8,7 +8,7 @@ Keep your USB DAC, studio monitor interface, or headphone amplifier locked to ea
 
 | Platform | Engine / Target | Track Detection | Audio Switching Mechanism | UI Mode |
 | --- | --- | --- | --- | --- |
-| **macOS 15+** | Native Swift (`Sources/`) | CoreAudio `kAudioDevicePropertyNominalSampleRate`, unified playback log watchers, Apple Music / Spotify / local FLAC/WAV/AIFF header probing | CoreAudio HAL (`AudioObjectSetPropertyData`) + bit depth matching | Native SwiftUI Menu Bar Extra (`HiRes Switcher.app`) |
+| **macOS 15+ (Apple Silicon `arm64` & Intel `x86_64`)** | Native Swift (`Sources/`) | CoreAudio `kAudioDevicePropertyNominalSampleRate`, unified playback log watchers, Apple Music / Spotify / local FLAC/WAV/AIFF header probing | CoreAudio HAL (`AudioObjectSetPropertyData`) + bit depth matching | Native SwiftUI Menu Bar Extra (`HiRes Switcher.app`) |
 | **Windows 10/11** | Rust (`desktop/hires-windows`) | Windows SMTC (`GlobalSystemMediaTransportControlsSessionManager`) + title/header parsing | WASAPI COM (`IMMDeviceEnumerator`, `IAudioClient::IsFormatSupported`, `IPolicyConfig::SetDeviceFormat`) + HKCU Run startup | Native Windows System Tray (`tray-icon` + `muda`) + CLI |
 | **Linux** | Rust (`desktop/hires-linux`) | Event-driven MPRIS D-Bus (`dbus-monitor`) + `file://` FLAC/WAV/AIFF header inspector | PipeWire (`pw-metadata clock.force-rate` & `pw-dump`) + ALSA `/proc/asound` (`stream*`, `hw_params`) + `systemd --user` service | Background Daemon + CLI |
 
@@ -35,7 +35,14 @@ Keep your USB DAC, studio monitor interface, or headphone amplifier locked to ea
 
 ```bash
 swift test
-./scripts/package-app.sh
+./scripts/package-app.sh          # builds both Apple Silicon (arm64) and Intel (x86_64)
+```
+
+Outputs separate `.app` bundles (`dist/arm64/HiRes Switcher.app`, `dist/x86_64/HiRes Switcher.app`) along with `.dmg` and `.zip` archives for each architecture. To build a single architecture, pass `arm64` or `x86_64`:
+
+```bash
+./scripts/package-app.sh arm64
+./scripts/package-app.sh x86_64
 ```
 
 ### Windows (PowerShell / MSVC)

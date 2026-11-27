@@ -13,7 +13,7 @@ permissions:
 
 jobs:
   macos:
-    name: macOS (Apple Silicon / Universal SwiftPM)
+    name: macOS (Apple Silicon arm64 & Intel x86_64)
     runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
@@ -32,16 +32,18 @@ jobs:
         run: |
           chmod +x scripts/package-app.sh
           ./scripts/package-app.sh
-          ditto -c -k --sequesterRsrc --keepParent "dist/HiRes Switcher.app" "dist/HiResSwitcher-macOS.zip"
-          hdiutil create -volname "HiRes Switcher" -srcfolder "dist/HiRes Switcher.app" -ov -format UDZO "dist/HiResSwitcher-macOS.dmg"
+          lipo -info "dist/arm64/HiRes Switcher.app/Contents/MacOS/HiResSwitcher"
+          lipo -info "dist/x86_64/HiRes Switcher.app/Contents/MacOS/HiResSwitcher"
 
       - name: Upload macOS artifacts
         uses: actions/upload-artifact@v4
         with:
           name: artifacts-macos
           path: |
-            dist/HiResSwitcher-macOS.zip
-            dist/HiResSwitcher-macOS.dmg
+            dist/HiResSwitcher-macOS-arm64.zip
+            dist/HiResSwitcher-macOS-arm64.dmg
+            dist/HiResSwitcher-macOS-x86_64.zip
+            dist/HiResSwitcher-macOS-x86_64.dmg
 
   windows:
     name: Windows x86_64 (WASAPI + SMTC + System Tray)
@@ -134,8 +136,10 @@ jobs:
         with:
           generate_release_notes: true
           files: |
-            release-files/HiResSwitcher-macOS.dmg
-            release-files/HiResSwitcher-macOS.zip
+            release-files/HiResSwitcher-macOS-arm64.dmg
+            release-files/HiResSwitcher-macOS-arm64.zip
+            release-files/HiResSwitcher-macOS-x86_64.dmg
+            release-files/HiResSwitcher-macOS-x86_64.zip
             release-files/HiResSwitcher-Windows-x86_64.zip
             release-files/HiResSwitcher-Windows-x86_64.exe
             release-files/HiResSwitcher-Linux-x86_64.tar.gz
