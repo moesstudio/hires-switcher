@@ -29,7 +29,7 @@ NOTARY_PROFILE="${NOTARY_PROFILE:?Set NOTARY_PROFILE created via: xcrun notaryto
 
 for ARCH in "${ARCHS[@]}"; do
     APP_PATH="$ROOT_DIR/dist/$ARCH/HiRes Switcher.app"
-    DMG_PATH="$ROOT_DIR/dist/HiRes-Switcher-1.0.0-${ARCH}.dmg"
+    DMG_PATH="$ROOT_DIR/dist/HiRes-Switcher-1.0.1-${ARCH}.dmg"
     STAGE_DIR="$ROOT_DIR/dist/.dmg-stage-notary-$ARCH"
 
     "$ROOT_DIR/scripts/package-app.sh" --app-only "$ARCH"
